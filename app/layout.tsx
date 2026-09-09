@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: 'Lomi Beauty Studio | Addis Ababa Salon Demo',
   description:
     'A mobile-first beauty salon website demo for Addis Ababa with Beauty Match, booking, local contact options, offers, gallery, and owner dashboard.',
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({
