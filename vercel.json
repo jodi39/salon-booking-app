@@ -1,6 +1,5 @@
 {
   "framework": "nextjs",
   "installCommand": "npm ci",
-  "buildCommand": "npm run netlify:build",
-  "outputDirectory": ".next"
+  "buildCommand": "npm run build"
 }

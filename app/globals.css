@@ -415,6 +415,7 @@ button {
 .gallery-grid,
 .offer-grid,
 .metrics-grid,
+.insight-grid,
 .appointment-list,
 .filter-row,
 .ar-studio {
@@ -705,7 +706,8 @@ button {
 .service-grid,
 .offer-grid,
 .gallery-grid,
-.metrics-grid {
+.metrics-grid,
+.insight-grid {
   display: grid;
   gap: 1rem;
 }
@@ -721,6 +723,11 @@ button {
 .gallery-grid,
 .metrics-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.insight-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1rem;
 }
 
 .preset-card {
@@ -1004,6 +1011,28 @@ a:focus-visible {
   box-shadow: none;
 }
 
+.insight-card {
+  display: grid;
+  gap: 0.45rem;
+  border: 1px solid rgb(255 249 241 / 12%);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 10%);
+  color: white;
+  padding: 1rem;
+}
+
+.insight-card span {
+  color: #dccac1;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.insight-card strong {
+  color: #fffdf8;
+  font-size: 1rem;
+  line-height: 1.42;
+}
+
 .metrics-grid span {
   color: #dccac1;
   font-size: 0.82rem;
@@ -1093,7 +1122,8 @@ a:focus-visible {
   .feature-grid,
   .gallery-grid,
   .offer-grid,
-  .metrics-grid {
+  .metrics-grid,
+  .insight-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1140,6 +1170,7 @@ a:focus-visible {
   .gallery-grid,
   .offer-grid,
   .metrics-grid,
+  .insight-grid,
   .preset-grid,
   .ar-button-row,
   .control-grid {

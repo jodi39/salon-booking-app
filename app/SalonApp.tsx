@@ -42,7 +42,7 @@ const copy = {
     nav: ['Home', 'Try-On', 'Services', 'Beauty Match', 'Booking', 'Gallery', 'Offers', 'Dashboard'],
     heroTitle: 'Lomi Beauty Studio',
     heroSubtitle:
-      'A modern Addis Ababa salon experience where clients can try a look live, choose with confidence, and book in under a minute.',
+      'A premium Addis Ababa beauty concierge where clients try a look live, get matched to the right package, and book with confidence.',
     heroCta: 'Try live camera',
     bookCta: 'Book now',
     open: 'Open today 8:30 AM - 8:00 PM',
@@ -62,7 +62,7 @@ const copy = {
     nav: ['Home', 'Try-On', 'አገልግሎቶች', 'Beauty Match', 'ቀጠሮ', 'ጋለሪ', 'ቅናሾች', 'ዳሽቦርድ'],
     heroTitle: 'ሎሚ የውበት ስቱዲዮ',
     heroSubtitle:
-      'በአዲስ አበባ ደንበኞች በካሜራ ላይ የውበት መልክ ሞክረው በቀላሉ ቀጠሮ የሚይዙበት ዘመናዊ ድህረ ገጽ።',
+      'በአዲስ አበባ ደንበኞች መልካቸውን በቀጥታ ሞክረው፣ ተስማሚ ፓኬጅ አግኝተው፣ በእምነት ቀጠሮ የሚይዙበት ፕሪሚየም የውበት አገልግሎት።',
     heroCta: 'በካሜራ ሞክር',
     bookCta: 'ቀጠሮ ያዝ',
     open: 'ዛሬ 8:30 ጠዋት - 8:00 ማታ ክፍት',
@@ -168,10 +168,20 @@ const routeByPage: Record<PageKey, string> = {
   dashboard: '/dashboard',
 };
 const globalSalonFeatures = [
-  ['Instant booking', 'Choose service, stylist, slot, and confirmation path without login.'],
-  ['Beauty membership', 'Monthly refresh perks, birthday offers, and loyalty points for repeat clients.'],
+  ['Live try-on', 'Customers preview lipstick, blush, liner, and hairstyle direction before they reserve.'],
+  ['Beauty Match', 'A guided quiz turns occasion, budget, time, and style into a recommended package.'],
+  ['Instant booking', 'Clients choose service, stylist, slot, and confirmation path without creating an account.'],
+  ['Memberships', 'Monthly refresh perks, birthday offers, and loyalty points keep customers coming back.'],
   ['Gift cards', 'Sell beauty moments for bridal parties, holidays, graduations, and birthdays.'],
-  ['Look consultation', 'AR try-on and Beauty Match guide customers from idea to exact package.'],
+  ['Events and groups', 'Home-service requests support weddings, graduations, holidays, and family glam days.'],
+  ['Local trust', 'Landmark directions, WhatsApp, Telegram, phone, and ETB pricing fit Addis Ababa behavior.'],
+  ['Owner growth view', 'Appointments, revenue, loyalty, and package demand help the salon act quickly.'],
+];
+const ownerInsights = [
+  ['Conversion path', 'AR try-on -> Beauty Match -> Booking'],
+  ['Gift sales', 'ETB 18,600 this week'],
+  ['Upcoming groups', '3 bridal/event requests'],
+  ['Referral lift', '42 customers invited friends'],
 ];
 const lookCodeNumbers: Record<string, string> = {
   natural: '21',
@@ -598,7 +608,7 @@ export default function SalonApp({ page = 'home' }: { page?: PageKey }) {
           </div>
           <p>
             The demo now follows the strongest salon patterns: fast booking, polished service menus,
-            memberships, giftable offers, proof photos, and guided consultation before reservation.
+            memberships, giftable offers, proof photos, local contact paths, and guided consultation before reservation.
           </p>
         </div>
         <div className="feature-grid">
@@ -811,10 +821,14 @@ export default function SalonApp({ page = 'home' }: { page?: PageKey }) {
         </div>
         <div className="offer-grid">
           {[
+            ['Glow Membership', 'Monthly blowout, brow touch, and priority booking for loyal clients.'],
+            ['Gift Card Studio', 'Sell digital gifts for birthdays, holidays, graduations, and bridal parties.'],
             ['Referral Code', 'Give a friend 10% off and earn 150 loyalty points.'],
             ['Birthday Glow', 'Free brow shaping during birthday week.'],
             ['Holiday Queue', 'Join a waitlist for busy Ethiopian holiday weeks.'],
             ['Group Glam', 'Bride, graduation, and family packages with home service.'],
+            ['Event Beauty Desk', 'Collect wedding, photoshoot, and graduation group requests in one place.'],
+            ['Aftercare Reminder', 'Send Amharic and English care tips after makeup, nails, hair, or skincare.'],
           ].map(([title, body]) => (
             <article key={title} className="offer-card"><h3>{title}</h3><p>{body}</p></article>
           ))}
@@ -832,6 +846,14 @@ export default function SalonApp({ page = 'home' }: { page?: PageKey }) {
           <div><span>Estimated revenue</span><strong>ETB 42,800</strong></div>
           <div><span>Loyalty members</span><strong>318</strong></div>
           <div><span>Top package</span><strong>Graduation</strong></div>
+        </div>
+        <div className="insight-grid">
+          {ownerInsights.map(([title, body]) => (
+            <article key={title} className="insight-card">
+              <span>{title}</span>
+              <strong>{body}</strong>
+            </article>
+          ))}
         </div>
         <div className="appointment-list">
           {appointments.map((appointment, index) => (
