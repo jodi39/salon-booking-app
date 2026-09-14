@@ -1,19 +1,19 @@
 @import 'tailwindcss';
 
 :root {
-  --ivory: #fbf7f1;
-  --pearl: #fffdf8;
-  --cream: #f5ece4;
-  --blush: #d7a0a7;
-  --rosewood: #a74368;
-  --berry: #5b203d;
-  --plum: #201119;
-  --espresso: #1d1514;
-  --muted: #6f6259;
-  --line: #e7d9cf;
-  --gold: #c9a461;
-  --sage: #7f8a72;
-  --shadow: 0 24px 70px rgb(50 24 18 / 11%);
+  --ivory: #fffdfb;
+  --pearl: #ffffff;
+  --cream: #fff5f8;
+  --blush: #ffe8ef;
+  --rosewood: #f05283;
+  --berry: #4a1635;
+  --plum: #2a0f24;
+  --espresso: #211820;
+  --muted: #725765;
+  --line: #f6d9e3;
+  --gold: #ffd166;
+  --sage: #2fb7a4;
+  --shadow: 0 24px 70px rgb(240 82 131 / 13%);
   --radius: 8px;
 }
 
@@ -55,7 +55,10 @@ button {
 .site-shell {
   min-height: 100vh;
   overflow-x: hidden;
-  background: linear-gradient(180deg, #fbf7f1 0, #fffdf8 38%, #f5ece4 100%);
+  background:
+    radial-gradient(circle at 88% 12%, rgb(255 209 102 / 20%), transparent 28rem),
+    radial-gradient(circle at 8% 28%, rgb(47 183 164 / 13%), transparent 24rem),
+    linear-gradient(180deg, #fffdfb 0, #ffffff 42%, #fff5f8 100%);
 }
 
 .site-shell section,
@@ -71,8 +74,8 @@ button {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1.25rem;
-  border-bottom: 1px solid rgb(231 217 207 / 82%);
-  background: rgb(251 247 241 / 94%);
+  border-bottom: 1px solid rgb(246 217 227 / 88%);
+  background: rgb(255 253 251 / 94%);
   padding: 0.8rem clamp(1rem, 4vw, 3rem);
   backdrop-filter: blur(18px);
 }
@@ -90,11 +93,11 @@ button {
   width: 44px;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--plum), var(--rosewood));
+  background: linear-gradient(135deg, var(--berry), var(--rosewood) 68%, #ff8aae);
   color: white;
   font-size: 0.82rem;
   font-weight: 900;
-  box-shadow: 0 16px 34px rgb(91 32 61 / 22%);
+  box-shadow: 0 16px 34px rgb(240 82 131 / 26%);
 }
 
 .brand strong,
@@ -120,14 +123,18 @@ button {
   display: flex;
   justify-content: center;
   gap: clamp(0.8rem, 2vw, 1.55rem);
-  color: #5f4a43;
+  color: #68465a;
   font-size: 0.9rem;
   font-weight: 780;
 }
 
 .nav-links a {
   border-radius: 999px;
-  padding: 0.55rem 0.2rem;
+  padding: 0.55rem 0.25rem;
+  transition:
+    color 170ms ease,
+    background 170ms ease,
+    box-shadow 170ms ease;
 }
 
 .nav-links a:hover {
@@ -135,7 +142,9 @@ button {
 }
 
 .nav-links a.active {
+  background: rgb(255 232 239 / 78%);
   color: var(--berry);
+  box-shadow: inset 0 0 0 1px rgb(240 82 131 / 16%);
 }
 
 .topbar-actions,
@@ -158,7 +167,7 @@ button {
   min-width: 48px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: white;
+  background: linear-gradient(180deg, white, #fff5f8);
   color: var(--espresso);
   font-weight: 900;
 }
@@ -183,21 +192,21 @@ button {
 
 .primary-button {
   border-color: var(--rosewood);
-  background: linear-gradient(135deg, #a74368, #5b203d);
+  background: linear-gradient(135deg, #ff6f9e, var(--rosewood) 46%, var(--berry));
   color: white;
-  box-shadow: 0 18px 38px rgb(91 32 61 / 22%);
+  box-shadow: 0 18px 38px rgb(240 82 131 / 28%);
 }
 
 .primary-button.gold {
   border-color: var(--gold);
-  background: linear-gradient(135deg, #f4ddaa, #c9a461);
+  background: linear-gradient(135deg, #ffe7a3, var(--gold));
   color: var(--plum);
-  box-shadow: 0 20px 45px rgb(201 164 97 / 24%);
+  box-shadow: 0 20px 45px rgb(255 209 102 / 27%);
 }
 
 .secondary-button {
   border-color: var(--line);
-  background: white;
+  background: linear-gradient(180deg, white, #fff8fb);
   color: var(--espresso);
 }
 
@@ -227,7 +236,7 @@ button {
   min-height: calc(100vh - 72px);
   color: white;
   background:
-    linear-gradient(100deg, rgb(29 21 20 / 92%) 0%, rgb(55 31 30 / 78%) 42%, rgb(167 67 104 / 20%) 100%),
+    linear-gradient(100deg, rgb(42 15 36 / 88%) 0%, rgb(74 22 53 / 70%) 42%, rgb(255 232 239 / 12%) 100%),
     url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1800&q=88');
   background-position: center;
   background-size: cover;
@@ -237,7 +246,7 @@ button {
   position: absolute;
   inset: auto 0 0;
   height: 20%;
-  background: linear-gradient(180deg, transparent, rgb(32 17 25 / 46%));
+  background: linear-gradient(180deg, transparent, rgb(42 15 36 / 34%));
   content: '';
 }
 
@@ -260,12 +269,12 @@ button {
 
 .hero-kicker span,
 .trust-row span {
-  min-height: 34px;
-  border: 1px solid rgb(255 249 241 / 28%);
+  min-height: 36px;
+  border: 1px solid rgb(255 255 255 / 34%);
   border-radius: 999px;
-  background: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 15%);
   padding: 0.48rem 0.78rem;
-  color: #fff8ef;
+  color: #fffafd;
   font-size: 0.82rem;
   font-weight: 850;
   backdrop-filter: blur(12px);
@@ -285,7 +294,7 @@ button {
 .result-card .eyebrow,
 .dark-section .eyebrow,
 .dashboard-band .eyebrow {
-  color: #ffd9e7;
+  color: #ffe6a3;
 }
 
 .hero-copy h1 {
@@ -313,10 +322,10 @@ button {
 
 .booking-preview,
 .result-card {
-  border: 1px solid rgb(255 249 252 / 24%);
+  border: 1px solid rgb(255 255 255 / 30%);
   border-radius: var(--radius);
-  background: linear-gradient(145deg, rgb(255 249 252 / 20%), rgb(255 249 252 / 9%));
-  box-shadow: 0 30px 90px rgb(76 28 50 / 30%);
+  background: linear-gradient(145deg, rgb(255 255 255 / 25%), rgb(255 245 248 / 13%));
+  box-shadow: 0 30px 90px rgb(74 22 53 / 28%);
   padding: clamp(1.15rem, 3vw, 1.6rem);
   backdrop-filter: blur(18px);
 }
@@ -349,7 +358,7 @@ button {
 }
 
 .slot-row {
-  border: 1px solid rgb(255 249 241 / 16%);
+  border: 1px solid rgb(255 255 255 / 18%);
   border-radius: var(--radius);
   background: rgb(255 255 255 / 10%);
   padding: 1rem;
@@ -365,7 +374,7 @@ button {
 
 .slot-row small {
   margin-top: 0.32rem;
-  color: #f0d8c9;
+  color: #ffe8ef;
   font-size: 0.82rem;
 }
 
@@ -383,7 +392,7 @@ button {
 
 .content-band.tinted {
   background:
-    linear-gradient(180deg, rgb(245 236 228 / 94%), rgb(255 253 248 / 98%)),
+    linear-gradient(180deg, rgb(255 245 248 / 94%), rgb(255 255 255 / 98%)),
     url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1800&q=72');
   background-attachment: fixed;
   background-position: center;
@@ -392,7 +401,7 @@ button {
 
 .ar-band {
   background:
-    linear-gradient(180deg, rgb(251 247 241 / 95%), rgb(245 236 228 / 96%)),
+    linear-gradient(180deg, rgb(255 253 251 / 93%), rgb(255 232 239 / 91%)),
     url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1800&q=76');
   background-position: center;
   background-size: cover;
@@ -401,7 +410,7 @@ button {
 .dark-section,
 .dashboard-band {
   background:
-    linear-gradient(135deg, rgb(32 17 25 / 96%), rgb(68 39 33 / 94%)),
+    linear-gradient(135deg, rgb(42 15 36 / 96%), rgb(74 22 53 / 88%), rgb(47 183 164 / 30%)),
     url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1800&q=76');
   background-position: center;
   background-size: cover;
@@ -500,7 +509,7 @@ button {
 
 .dark-section .section-heading p:not(.eyebrow),
 .dashboard-band .section-heading p:not(.eyebrow) {
-  color: #dccac1;
+  color: #ffe8ef;
 }
 
 .wide {
@@ -525,7 +534,7 @@ button {
 
 .inspiration-band {
   background:
-    linear-gradient(90deg, rgb(255 253 248 / 96%), rgb(245 236 228 / 92%)),
+    linear-gradient(90deg, rgb(255 253 251 / 96%), rgb(255 232 239 / 87%)),
     url('https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=1800&q=74');
   background-position: center;
   background-size: cover;
@@ -542,8 +551,37 @@ button {
 .feature-card {
   min-height: 205px;
   padding: 1.15rem;
-  background: rgb(255 255 255 / 86%);
+  background: rgb(255 255 255 / 90%);
   backdrop-filter: blur(16px);
+}
+
+.feature-card,
+.service-card,
+.offer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before,
+.service-card::before,
+.offer-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rosewood), var(--gold), var(--sage));
+  content: '';
+}
+
+.feature-card:nth-child(3n + 2)::before,
+.service-card:nth-child(3n + 2)::before,
+.offer-card:nth-child(3n + 2)::before {
+  background: linear-gradient(90deg, var(--sage), #91f2df, var(--gold));
+}
+
+.feature-card:nth-child(3n)::before,
+.service-card:nth-child(3n)::before,
+.offer-card:nth-child(3n)::before {
+  background: linear-gradient(90deg, var(--gold), #ff8aae, var(--rosewood));
 }
 
 .feature-card h3 {
@@ -562,7 +600,7 @@ button {
   display: grid;
   gap: 0.25rem;
   max-width: 310px;
-  background: rgb(255 255 255 / 74%);
+  background: rgb(255 255 255 / 84%);
   padding: 1rem;
 }
 
@@ -590,7 +628,7 @@ button {
   overflow: hidden;
   min-height: 560px;
   background:
-    linear-gradient(145deg, rgb(32 17 25 / 92%), rgb(91 32 61 / 72%)),
+    linear-gradient(145deg, rgb(42 15 36 / 83%), rgb(240 82 131 / 42%), rgb(47 183 164 / 20%)),
     url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1100&q=84');
   background-position: center;
   background-size: cover;
@@ -640,14 +678,14 @@ button {
   gap: 0.25rem;
   border: 1px solid rgb(255 247 251 / 24%);
   border-radius: var(--radius);
-  background: rgb(36 20 29 / 76%);
+  background: rgb(42 15 36 / 78%);
   color: white;
   padding: 1rem;
   backdrop-filter: blur(16px);
 }
 
 .camera-state strong {
-  color: #ffd9e7;
+  color: #ffe6a3;
 }
 
 .camera-state span {
@@ -656,15 +694,15 @@ button {
 }
 
 .state-running {
-  border-color: rgb(190 255 206 / 28%);
-  background: rgb(30 79 55 / 68%);
+  border-color: rgb(184 255 244 / 34%);
+  background: rgb(23 106 94 / 76%);
 }
 
 .state-denied,
 .state-error,
 .state-unsupported {
-  border-color: rgb(255 214 214 / 34%);
-  background: rgb(101 31 48 / 78%);
+  border-color: rgb(255 214 230 / 40%);
+  background: rgb(123 28 64 / 82%);
 }
 
 .ar-controls,
@@ -678,9 +716,9 @@ button {
 .look-code {
   display: grid;
   gap: 0.35rem;
-  border: 1px solid #e4d4c8;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(135deg, #fffdf8, #f7efe8);
+  background: linear-gradient(135deg, #fffdfb, #fff5f8);
   padding: 1rem;
 }
 
@@ -738,7 +776,7 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: white;
-  color: #5e344a;
+  color: var(--berry);
   padding: 0.72rem;
   font-weight: 900;
   text-align: left;
@@ -755,8 +793,8 @@ button {
 
 .preset-card.active {
   border-color: var(--rosewood);
-  background: linear-gradient(135deg, #f7efe8, #fffdf8);
-  box-shadow: 0 14px 34px rgb(91 32 61 / 12%);
+  background: linear-gradient(135deg, #ffe8ef, #fffdfb);
+  box-shadow: 0 14px 34px rgb(240 82 131 / 14%);
 }
 
 .ar-result {
@@ -806,11 +844,11 @@ button {
 
 .mini-pill {
   display: inline-flex;
-  border: 1px solid #e7d9cf;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fffdf8;
+  background: #fff8fb;
   padding: 0.38rem 0.65rem;
-  color: #5c443e;
+  color: var(--berry);
   font-size: 0.75rem;
   font-weight: 800;
 }
@@ -829,7 +867,7 @@ label,
 fieldset {
   display: grid;
   gap: 0.45rem;
-  color: #5e344a;
+  color: var(--berry);
   font-size: 0.84rem;
   font-weight: 900;
 }
@@ -875,14 +913,14 @@ a:focus-visible {
 
 .result-card {
   background:
-    linear-gradient(145deg, rgb(32 17 25 / 92%), rgb(91 32 61 / 82%)),
+    linear-gradient(145deg, rgb(42 15 36 / 90%), rgb(74 22 53 / 78%), rgb(240 82 131 / 26%)),
     url('https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=1100&q=82');
   background-position: center;
   background-size: cover;
 }
 
 .price-line {
-  color: #ffd4e4;
+  color: #ffe6a3;
   font-size: 1.12rem;
   font-weight: 950;
 }
@@ -938,8 +976,8 @@ a:focus-visible {
 .confirmation {
   margin: 0;
   border-radius: var(--radius);
-  background: #edf4e7;
-  color: #334922;
+  background: #e9fbf8;
+  color: #145f55;
   padding: 0.85rem;
   font-size: 0.9rem;
   font-weight: 800;
@@ -962,7 +1000,7 @@ a:focus-visible {
 
 .filter.active {
   border-color: var(--gold);
-  background: var(--gold);
+  background: linear-gradient(135deg, #ffe7a3, var(--gold));
   color: var(--plum);
 }
 
@@ -972,7 +1010,7 @@ a:focus-visible {
   min-height: 350px;
   margin: 0;
   border-radius: var(--radius);
-  background: #2d1723;
+  background: var(--plum);
   box-shadow: 0 24px 70px rgb(0 0 0 / 24%);
 }
 
@@ -991,7 +1029,7 @@ a:focus-visible {
   bottom: 0.8rem;
   border: 1px solid rgb(255 255 255 / 14%);
   border-radius: var(--radius);
-  background: rgb(36 20 29 / 76%);
+  background: rgb(42 15 36 / 76%);
   color: white;
   font-weight: 950;
   padding: 0.82rem;
@@ -1022,7 +1060,7 @@ a:focus-visible {
 }
 
 .insight-card span {
-  color: #dccac1;
+  color: #ffe8ef;
   font-size: 0.82rem;
   font-weight: 800;
 }
@@ -1034,7 +1072,7 @@ a:focus-visible {
 }
 
 .metrics-grid span {
-  color: #dccac1;
+  color: #ffe8ef;
   font-size: 0.82rem;
   font-weight: 800;
 }
@@ -1067,7 +1105,7 @@ a:focus-visible {
 
 .appointment-row p {
   margin-top: 0.24rem;
-  color: #dccac1;
+  color: #ffe8ef;
 }
 
 .appointment-row select {
@@ -1095,7 +1133,7 @@ a:focus-visible {
 .preset-card:hover,
 .contact-grid a:hover {
   transform: translateY(-4px);
-  box-shadow: 0 28px 80px rgb(124 51 83 / 16%);
+  box-shadow: 0 28px 80px rgb(240 82 131 / 18%);
 }
 
 .gallery-grid figure:hover .gallery-image {
@@ -1108,7 +1146,19 @@ a:focus-visible {
   }
 
   .nav-links {
-    display: none;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding: 0.12rem 0 0.2rem;
+    scrollbar-width: thin;
+  }
+
+  .nav-links a {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: white;
+    padding: 0.55rem 0.8rem;
   }
 
   .hero-inner,
